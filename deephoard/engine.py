@@ -6,6 +6,7 @@ shorter sequences.
 """
 from __future__ import annotations
 
+import logging
 import subprocess
 import sys
 import time
@@ -13,6 +14,9 @@ from pathlib import Path
 
 import torch
 from PIL import Image
+
+# transformers pulls in torch.distributed, which notes on macOS that it cannot redirect output
+logging.getLogger("torch.distributed.elastic.multiprocessing.redirects").setLevel(logging.ERROR)
 from transformers import TrOCRProcessor, VisionEncoderDecoderModel
 from transformers.modeling_outputs import BaseModelOutput
 

@@ -81,6 +81,13 @@ def main():
     ims = [i for i in ims if i not in done]
     if a.limit:
         ims = ims[:a.limit]
+    if not ims:
+        print(f"all images already segmented: {a.out}", flush=True)
+        return
+    import warnings
+    # rf-detr traces the model once at load; the tracer's notes about Python branches are expected
+    warnings.filterwarnings("ignore", category=torch.jit.TracerWarning)
+    warnings.filterwarnings("ignore", message="`is_gradient_checkpointing` is deprecated")
     t0 = time.time()
     model = load_rfdetr_model(ckpt, device=dev, batch_size=1, fp16=a.fp16)
     t_load = time.time() - t0
